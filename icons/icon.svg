@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" fill="#00a1d6"/>
+  <circle cx="64" cy="64" r="50" fill="white"/>
+  <path d="M45 40 L45 88 L90 64 Z" fill="#00a1d6"/>
+  <path d="M65 45 L65 83 L95 64 Z" fill="#00a1d6"/>
+  <text x="64" y="105" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#00a1d6" font-weight="bold">SPEED</text>
+</svg>

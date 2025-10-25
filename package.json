@@ -1,0 +1,19 @@
+{
+  "name": "bilibili-speed-controller",
+  "version": "1.0.0",
+  "description": "A browser extension that adds more playback speed options to Bilibili video player",
+  "main": "generate-icons.js",
+  "scripts": {
+    "generate-icons": "node generate-icons.js"
+  },
+  "keywords": [
+    "bilibili",
+    "browser-extension",
+    "playback-speed"
+  ],
+  "author": "Bilibili Speed Controller Team",
+  "license": "MIT",
+  "devDependencies": {
+    "puppeteer": "^19.0.0"
+  }
+}
