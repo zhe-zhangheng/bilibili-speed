@@ -1,67 +1,60 @@
-# Bilibili Speed Controller
+<div align="center">
 
-A browser extension for Chrome and Edge that adds more playback speed options to Bilibili video player.
+![Preview](/icons/icon.svg)
 
-## Features
+### Bilibili Playback Speed Control
 
-- Adds additional playback speeds: 2.5x, 3.0x, 3.25x, 3.5x, 3.75x, and 4.0x by default
-- Customize speeds from the extension options
-- Automatically sorts speeds in descending order
-- No data collection, privacy focused
+A Bilibili extension with a customizable playback speed menu, mouse wheel controls, and keyboard shortcuts
 
-## Installation
+English / [中文](README_zh.md)
 
-### For Chrome:
-1. Open Chrome browser
-2. Navigate to `chrome://extensions`
-3. Enable "Developer mode" in the top right corner
-4. Click "Load unpacked"
-5. Select the project root folder (containing manifest.json)
-6. The extension will be installed and show an icon in the toolbar
+![Preview](/screenshots/preview.png)
 
-### For Edge:
-1. Open Edge browser
-2. Navigate to `edge://extensions`
-3. Enable "Developer mode" in the bottom left corner
-4. Click "Load unpacked"
-5. Select the project root folder (containing manifest.json)
-6. The extension will be installed and show an icon in the toolbar
+</div>
 
-## Usage
+## ✨ Features
 
-### Basic Usage:
-1. Visit any Bilibili video page
-2. Wait for the page to fully load
-3. Find the playback speed button in the video player controls (usually shows 1.0x)
-4. Click the playback speed button to open the speed menu
-5. You'll see the additional speed options
-6. Click any of the new speed options to play the video at that speed
+- **Highly customizable** — Freely add, reorder, or remove any playback speed, including Bilibili's built-in options
+- **Native look and feel** — Integrates directly into the player's playback speed menu for a consistent interface and user experience
+- **Mouse wheel control** — Hover over the player's “Speed” button and scroll the mouse wheel to change the playback speed
+- **Keyboard shortcuts** — Customize shortcuts for speeding up, slowing down, and restoring the default playback speed
+- **Easy configuration** — Click the extension icon to make changes; settings are saved and synced automatically
+- **Privacy-friendly** — Does not collect, store, or transmit any personal information or browsing data
 
-### Customizing Speeds:
-1. Click the extension icon in the browser toolbar and select "Options"
-2. In the options page, enter a speed value you want to add (between 0.05 and 16)
-3. Click the "Add Speed" button
-4. The new speed will be automatically sorted in descending order
-5. If the speed value already exists, you'll get a notification
-6. You can also delete custom speeds you don't need
+## 🚀 Installation
 
-## Packaging the Extension
+1. Download or clone this repository
+2. Open `chrome://extensions` (or `edge://extensions` in Edge)
+3. Enable **Developer mode**
+4. Click **Load unpacked** and select the project root directory
 
-### For Chrome:
-1. In `chrome://extensions`, ensure Developer mode is enabled
-2. Click "Package extension"
-3. Select the project root directory as the extension root directory
-4. Specify a private key file if you have one, otherwise leave blank
-5. Click "Package extension"
-6. This will generate .crx and .pem files
+## 📖 Usage
 
-### For Edge:
-1. In `edge://extensions`, ensure Developer mode is enabled
-2. Click "Pack extension"
-3. Select the project root directory
-4. Click "Pack"
-5. This will generate .crx and .pem files
+After installation, open any Bilibili video. The player’s playback speed menu will automatically apply your configuration.
 
-## Privacy Policy
+Click the extension icon in your browser toolbar to configure:
 
-This extension does not collect, store, or transmit any personal information or browsing data. See our full [Privacy Policy](PRIVACY_POLICY.md) for details.
+- **Displayed speeds**: Enter values from `0.25` to `16.0`, separated by commas or spaces; remove a value from the list to remove that speed option
+- **Default speed**: Set the playback speed used by default for videos
+- **Keyboard shortcuts**: Click a shortcut input, then press the key you want to assign
+
+Default controls:
+
+| Action | Shortcut |
+| ------ | -------- |
+| Speed up | Numpad `+` |
+| Slow down | Numpad `-` |
+| Restore default speed | Numpad `*` |
+| Mouse wheel control | Scroll while hovering over the Speed button |
+
+All changes are saved automatically with no confirmation required.
+
+## 📦 Packaging the Extension
+
+1. Open `chrome://extensions` (or `edge://extensions` in Edge) and enable **Developer mode**
+2. Click **Pack extension** and select the project root directory
+3. In Chrome, select an existing private key if available or leave it blank; confirm to generate the `.crx` and `.pem` files
+
+## 🔒 Privacy Policy
+
+This extension does not collect any personal information or browsing data. See the [Privacy Policy](PRIVACY_POLICY.md) for details.
