@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bilibili Speed Settings</title>
+  <style>
+    :root { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; color: #223047; background: #eef3f8; }
+    * { box-sizing: border-box; }
+    body { width: 300px; margin: 0; padding: 14px; background: linear-gradient(145deg, #f8fbff 0%, #eef3f8 100%); }
+    body::before { content: ""; display: block; height: 3px; margin: -14px -14px 14px; background: #00a1d6; }
+    .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    h1 { margin: 0; color: #17253d; font-size: 18px; font-weight: 700; letter-spacing: .2px; }
+    h1::after { content: "Bilibili Speed Controller"; display: block; margin-top: 4px; color: #7c8da5; font: 10px/1.2 Consolas, monospace; letter-spacing: 1.2px; }
+    .top-actions { display: flex; gap: 6px; }
+    .icon-button { display: grid; width: 26px; height: 26px; flex: 0 0 26px; place-items: center; border: 1px solid #c8d7e6; border-radius: 50%; background: #fff; color: #53647d; text-decoration: none; box-shadow: 0 2px 6px rgba(38, 67, 96, .08); transition: color .15s, border-color .15s; }
+    button.icon-button { padding: 0; cursor: pointer; font: 700 10px/1 "Segoe UI", sans-serif; }
+    .icon-button svg { width: 16px; height: 16px; fill: currentColor; }
+    .icon-button:hover, .icon-button:focus-visible { border-color: #00a1d6; color: #00a1d6; outline: none; }
+    h2 { display: flex; align-items: center; gap: 7px; margin: 16px 0 8px; color: #53647d; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    h2::before { content: ""; width: 4px; height: 13px; border-radius: 2px; background: #00a1d6; }
+    textarea, input[type="number"] { width: 100%; border: 1px solid #cfdae6; border-radius: 7px; background: rgba(255, 255, 255, .82); color: #223047; box-shadow: 0 2px 7px rgba(38, 67, 96, .05); transition: border-color .15s, box-shadow .15s; }
+    textarea { min-height: 82px; padding: 10px; resize: vertical; font: 13px/1.5 Consolas, monospace; }
+    input[type="number"] { padding: 9px 10px; font-size: 14px; }
+    textarea:focus, input[type="number"]:focus, .shortcut input:focus { outline: none; border-color: #00a1d6; box-shadow: 0 0 0 3px rgba(0, 161, 214, .12); }
+    .shortcut { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; margin: 7px 0; color: #53647d; font-size: 13px; }
+    .shortcut input { width: 110px; padding: 7px; border: 1px solid #cfdae6; border-radius: 6px; background: #fff; color: #213b58; text-align: center; cursor: pointer; font: 12px Consolas, monospace; }
+    .hint { margin: 6px 0 0; color: #8494aa; font-size: 11px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1 data-i18n="title">Bilibili Speed Settings</h1>
+    <div class="top-actions">
+      <a class="icon-button" href="https://github.com/zhe-zhangheng/bilibili-speed" target="_blank" rel="noopener" data-i18n-title="githubLabel" data-i18n-aria="githubLabel" title="Open GitHub repository" aria-label="Open GitHub repository">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+      </a>
+      <button id="languageToggle" class="icon-button" type="button" title="切换到中文" aria-label="切换到中文">中</button>
+    </div>
+  </div>
+  <h2 data-i18n="displaySpeeds">Display speeds</h2>
+  <textarea id="displaySpeeds" spellcheck="false" data-i18n-placeholder="speedsPlaceholder" placeholder="Example: 0.5, 0.75, 1.0, 1.25, 1.5, 2.0"></textarea>
+  <p class="hint" data-i18n="rangeHint">Separate values with commas. Supported range: 0.25 to 16.0</p>
+  <p class="hint" data-i18n="wheelHint">Hover over Speed and scroll to change playback speed</p>
+  <h2 data-i18n="defaultSpeed">Default speed</h2>
+  <input id="defaultSpeed" type="number" min="0.25" max="16" step="0.01">
+  <h2 data-i18n="shortcuts">Shortcuts</h2>
+  <div class="shortcut"><span data-i18n="speedUp">Speed up</span><input id="shortcutUp" readonly></div>
+  <div class="shortcut"><span data-i18n="speedDown">Slow down</span><input id="shortcutDown" readonly></div>
+  <div class="shortcut"><span data-i18n="resetSpeed">Default speed</span><input id="shortcutDefault" readonly></div>
+  <script src="defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
