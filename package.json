@@ -4,7 +4,8 @@
   "description": "A browser extension that adds more playback speed options to Bilibili video player",
   "main": "generate-icons.js",
   "scripts": {
-    "generate-icons": "node generate-icons.js"
+    "generate-icons": "node generate-icons.js",
+    "test": "node --test"
   },
   "keywords": [
     "bilibili",

@@ -10,6 +10,7 @@
     shortcuts: DEFAULT_SHORTCUTS,
     migrateSettings
   } = globalThis.BILIBILI_SPEED_DEFAULTS;
+  const { isSupportedVideoUrl } = globalThis.BILIBILI_SPEED_URLS;
   const ACTIVE_SPEED_KEY = 'bilibili-speed:activeSpeed';
   const MENU_SELECTOR = 'ul.bpx-player-ctrl-playbackrate-menu';
   const CONTROL_SELECTOR = '[class*="bpx-player-ctrl-playbackrate"]';
@@ -428,7 +429,7 @@
   }
 
   async function updatePlaybackMenu() {
-    if (!window.location.href.includes('bilibili.com/video')) {
+    if (!isSupportedVideoUrl(window.location.href)) {
       return;
     }
 
