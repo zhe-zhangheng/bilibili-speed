@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Bilibili 倍速控制器"
+  },
+  "extensionDescription": {
+    "message": "为哔哩哔哩视频添加自定义播放倍速和可配置快捷键。"
+  },
+  "actionTitle": {
+    "message": "Bilibili 倍速设置"
+  }
+}

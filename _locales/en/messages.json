@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Bilibili Speed Controller"
+  },
+  "extensionDescription": {
+    "message": "Add custom playback speeds and configurable keyboard shortcuts to Bilibili videos."
+  },
+  "actionTitle": {
+    "message": "Bilibili Speed Settings"
+  }
+}
